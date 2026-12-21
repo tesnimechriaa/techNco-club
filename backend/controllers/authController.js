@@ -74,4 +74,9 @@ const login = async (req, res) => {
   }
 };
 
-module.exports = { register, login };
+// Mon profil : GET /api/auth/me (route protégée)
+const getMe = (req, res) => {
+  res.status(200).json(req.user);
+};
+
+module.exports = { register, login, getMe };
