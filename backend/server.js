@@ -5,6 +5,7 @@ const authRoutes = require("./routes/authRoutes");
 const evenementRoutes = require("./routes/evenementRoutes");
 const atelierRoutes = require("./routes/atelierRoutes");
 const avisRoutes = require("./routes/avisRoutes");
+const carteRoutes = require("./routes/carteRoutes");
 
 dotenv.config();
 
@@ -16,6 +17,7 @@ app.use("/api/auth", authRoutes);
 app.use("/api/evenements", evenementRoutes);
 app.use("/api/ateliers", atelierRoutes);
 app.use("/api/avis", avisRoutes);
+app.use("/api/cartes", carteRoutes);
 
 app.get("/", (req, res) => {
   res.status(200).json({ message: "API Nejma en marche" });

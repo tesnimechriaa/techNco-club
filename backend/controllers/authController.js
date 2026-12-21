@@ -1,6 +1,8 @@
 const bcrypt = require("bcryptjs");
 const User = require("../models/userModel");
+const Carte = require("../models/carteModel"); // NOUVEAU
 const generateToken = require("../utils/generateToken");
+const genererNumero = require("../utils/genererNumero"); // NOUVEAU
 
 // Inscription : POST /api/auth/register
 const register = async (req, res) => {
@@ -27,6 +29,9 @@ const register = async (req, res) => {
 
     // 4. Créer l'utilisateur (le rôle est toujours "membre")
     const user = await User.create({ nom, email: emailNormalise, password: hash });
+
+    // 4 bis. Créer sa carte de membre (relation 1:1) — NOUVEAU
+    await Carte.create({ numero: genererNumero(user._id), membre: user._id });
 
     // 5. Répondre avec un token, sans le mot de passe
     res.status(201).json({
