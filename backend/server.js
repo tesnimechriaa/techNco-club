@@ -3,7 +3,7 @@ const dotenv = require("dotenv");
 const connectDB = require("./config/db");
 const authRoutes = require("./routes/authRoutes");
 const evenementRoutes = require("./routes/evenementRoutes");
-
+const atelierRoutes = require("./routes/atelierRoutes");
 
 dotenv.config();
 
@@ -13,6 +13,7 @@ const PORT = process.env.PORT || 5000;
 app.use(express.json());
 app.use("/api/auth", authRoutes);
 app.use("/api/evenements", evenementRoutes);
+app.use("/api/ateliers", atelierRoutes);
 
 app.get("/", (req, res) => {
   res.status(200).json({ message: "API Nejma en marche" });
