@@ -1,5 +1,6 @@
 const express = require("express");
 const dotenv = require("dotenv");
+const cors = require("cors"); // NOUVEAU
 const connectDB = require("./config/db");
 const authRoutes = require("./routes/authRoutes");
 const evenementRoutes = require("./routes/evenementRoutes");
@@ -12,7 +13,11 @@ dotenv.config();
 const app = express();
 const PORT = process.env.PORT || 5000;
 
+// Middlewares globaux
+app.use(cors({ origin: process.env.CLIENT_URL || "http://localhost:5173" })); // NOUVEAU
 app.use(express.json());
+
+// Routes
 app.use("/api/auth", authRoutes);
 app.use("/api/evenements", evenementRoutes);
 app.use("/api/ateliers", atelierRoutes);
