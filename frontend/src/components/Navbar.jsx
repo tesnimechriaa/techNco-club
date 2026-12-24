@@ -1,11 +1,13 @@
 import { Link, NavLink, useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { logout } from "../redux/authSlice";
+import { useTheme } from "../context/ThemeContext";
 
 function Navbar() {
   const user = useSelector((state) => state.auth.user);
   const dispatch = useDispatch();
   const navigate = useNavigate();
+  const { theme, basculerTheme } = useTheme();
 
   const seDeconnecter = () => {
     dispatch(logout());
@@ -16,11 +18,7 @@ function Navbar() {
     <header className="navbar">
       <div className="conteneur">
         <Link to="/" className="logo">
-          <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true">
-            <rect width="40" height="40" rx="12" fill="#e8502a" />
-            <path d="M20 7l3.6 9.2 9.4.8-7.2 6.2 2.3 9.3L20 27.4l-8.1 5.1 2.3-9.3L7 17l9.4-.8z" fill="#fff3d6" />
-          </svg>
-          Nejma
+          Tech<span>'N'</span>Co
         </Link>
 
         <nav className="menu" aria-label="Navigation principale">
@@ -30,6 +28,25 @@ function Navbar() {
         </nav>
 
         <div className="actions">
+          <button
+            type="button"
+            className="btn btn-clair btn-theme"
+            onClick={basculerTheme}
+            aria-label={theme === "clair" ? "Passer en mode sombre" : "Passer en mode clair"}
+            title={theme === "clair" ? "Mode sombre" : "Mode clair"}
+          >
+            {theme === "clair" ? (
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+                <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
+              </svg>
+            ) : (
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="4" />
+                <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+              </svg>
+            )}
+          </button>
+
           {user ? (
             <>
               <span>Bonjour, <strong>{user.nom}</strong></span>

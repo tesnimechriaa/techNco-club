@@ -8,6 +8,7 @@ const atelierVide = { titre: "", animateur: "", duree: 60, evenement: "" };
 function Admin() {
   const [evenements, setEvenements] = useState([]);
   const [nouvelEvent, setNouvelEvent] = useState(eventVide);
+  const [enEdition, setEnEdition] = useState(null); // id de l'événement modifié, ou null
   const [nouvelAtelier, setNouvelAtelier] = useState(atelierVide);
   const [message, setMessage] = useState(null);
   const [erreur, setErreur] = useState(null);
@@ -29,18 +30,42 @@ function Admin() {
     setErreur(err.response?.data?.message || "Action impossible");
   };
 
-  // 1. Créer un événement
-  const creerEvenement = async (e) => {
+  // 1. Créer OU modifier un événement (le même formulaire sert aux deux)
+  const enregistrerEvenement = async (e) => {
     e.preventDefault();
     try {
-      const res = await api.post("/evenements", nouvelEvent);
-      const liste = [...evenements, res.data].sort((a, b) => new Date(a.date) - new Date(b.date));
-      setEvenements(liste);
-      setNouvelEvent(eventVide);
-      afficher(`L'événement « ${res.data.titre} » est créé.`);
+      if (enEdition) {
+        const res = await api.put(`/evenements/${enEdition}`, nouvelEvent);
+        setEvenements(evenements.map((x) => (x._id === enEdition ? res.data : x)));
+        afficher(`L'événement « ${res.data.titre} » est modifié.`);
+      } else {
+        const res = await api.post("/evenements", nouvelEvent);
+        const liste = [...evenements, res.data].sort((a, b) => new Date(a.date) - new Date(b.date));
+        setEvenements(liste);
+        afficher(`L'événement « ${res.data.titre} » est créé.`);
+      }
+      annulerEdition();
     } catch (err) {
       echec(err);
     }
+  };
+
+  // Remplir le formulaire avec l'événement à modifier
+  const commencerEdition = (ev) => {
+    setEnEdition(ev._id);
+    setNouvelEvent({
+      titre: ev.titre,
+      description: ev.description,
+      categorie: ev.categorie,
+      date: ev.date.slice(0, 10), // "2027-04-17T00:00:00.000Z" devient "2027-04-17"
+      lieu: ev.lieu
+    });
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  const annulerEdition = () => {
+    setEnEdition(null);
+    setNouvelEvent(eventVide);
   };
 
   // 2. Supprimer un événement
@@ -80,9 +105,9 @@ function Admin() {
         {erreur && <p className="message erreur">{erreur}</p>}
 
         <div className="deux-colonnes" style={{ marginTop: 24 }}>
-          {/* Formulaire : nouvel événement */}
-          <form className="bloc formulaire" onSubmit={creerEvenement}>
-            <h2>Nouvel événement</h2>
+          {/* Formulaire : créer ou modifier un événement */}
+          <form className="bloc formulaire" onSubmit={enregistrerEvenement}>
+            <h2>{enEdition ? "Modifier l'événement" : "Nouvel événement"}</h2>
             <div>
               <label htmlFor="titre">Titre</label>
               <input id="titre" name="titre" value={nouvelEvent.titre} onChange={changerEvent} required />
@@ -107,7 +132,14 @@ function Admin() {
               <label htmlFor="lieu">Lieu</label>
               <input id="lieu" name="lieu" value={nouvelEvent.lieu} onChange={changerEvent} required />
             </div>
-            <button type="submit" className="btn">Créer l'événement</button>
+            <button type="submit" className="btn">
+              {enEdition ? "Enregistrer les modifications" : "Créer l'événement"}
+            </button>
+            {enEdition && (
+              <button type="button" className="btn btn-clair" onClick={annulerEdition}>
+                Annuler
+              </button>
+            )}
           </form>
 
           {/* Formulaire : nouvel atelier */}
@@ -148,8 +180,11 @@ function Admin() {
                   <strong>{ev.titre}</strong> · {ev.categorie} ·{" "}
                   {new Date(ev.date).toLocaleDateString("fr-FR")} · {ev.participants.length} inscrit(s)
                 </span>
-                <span style={{ display: "flex", gap: 8 }}>
+                <span style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
                   <Link to={`/evenements/${ev._id}`} className="btn btn-clair">Voir</Link>
+                  <button type="button" className="btn btn-clair" onClick={() => commencerEdition(ev)}>
+                    Modifier
+                  </button>
                   <button type="button" className="btn btn-danger" onClick={() => supprimerEvenement(ev)}>
                     Supprimer
                   </button>
