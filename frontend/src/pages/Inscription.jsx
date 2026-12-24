@@ -40,7 +40,7 @@ function Inscription() {
   return (
     <section className="page-form">
       <div className="boite">
-        <h1>Adhérer à Nejma</h1>
+        <h1>Adhérer à Tech'N'Co</h1>
         <p>Crée ton compte et reçois ta carte de membre.</p>
 
         {error && <p className="message erreur">{error}</p>}

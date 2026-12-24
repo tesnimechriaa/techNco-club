@@ -48,7 +48,7 @@ function Profil() {
             {carte ? (
               <div className="carte-membre">
                 <div>
-                  <strong>NEJMA</strong> · Carte de membre
+                  <strong>Tech'N'Co</strong> · Carte de membre
                 </div>
                 <div className="numero">{carte.numero}</div>
                 <div>

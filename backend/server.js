@@ -25,7 +25,7 @@ app.use("/api/avis", avisRoutes);
 app.use("/api/cartes", carteRoutes);
 
 app.get("/", (req, res) => {
-  res.status(200).json({ message: "API Nejma en marche" });
+  res.status(200).json({ message: "API Tech'N'Co en marche" });
 });
 
 const demarrer = async () => {
