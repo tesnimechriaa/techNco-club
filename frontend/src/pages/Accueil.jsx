@@ -34,6 +34,11 @@ function Accueil() {
     (e.titre + " " + e.description).toLowerCase().includes(mot)
   );
 
+  // Les événements dont la date n'est pas encore passée
+  const aujourdhui = new Date();
+  aujourdhui.setHours(0, 0, 0, 0);
+  const aVenir = affiches.filter((e) => new Date(e.date) >= aujourdhui).length;
+
   return (
     <>
       <section className="hero">
@@ -72,9 +77,28 @@ function Accueil() {
 
       <section id="evenements" className="section">
         <div className="conteneur">
-          <div className="entete-section">
-            <h2 className="titre-section">Prochains événements</h2>
-            {!loading && <p>{affiches.length} événement{affiches.length > 1 ? "s" : ""}</p>}
+          <div className="entete-liste">
+            <div className="titre">
+              <h2>
+                <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4M15 14l1 2 2 .3-1.5 1.4.4 2-1.9-1-1.9 1 .4-2-1.5-1.4 2-.3z" />
+                </svg>
+                Prochains événements
+              </h2>
+              {!loading && (
+                <span className="compteur">
+                  {aVenir} événement{aVenir > 1 ? "s" : ""} à venir
+                </span>
+              )}
+            </div>
+
+            <div className="filtres" role="group" aria-label="Filtrer par catégorie">
+              {["Toutes", "Tech", "Culture", "Sport"].map((c) => (
+                <button key={c} type="button" aria-pressed={categorie === c} onClick={() => setCategorie(c)}>
+                  {c === "Toutes" ? "Tout" : c}
+                </button>
+              ))}
+            </div>
           </div>
 
           {loading && <p className="message">Chargement…</p>}
@@ -84,8 +108,8 @@ function Accueil() {
           )}
 
           <div className="grille">
-            {affiches.map((e) => (
-              <EventCard key={e._id} evenement={e} />
+            {affiches.map((e, i) => (
+              <EventCard key={e._id} evenement={e} vedette={i === 0} />
             ))}
           </div>
         </div>
