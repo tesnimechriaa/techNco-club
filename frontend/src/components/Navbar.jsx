@@ -2,6 +2,7 @@ import { Link, NavLink, useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { logout } from "../redux/authSlice";
 import { useTheme } from "../context/ThemeContext";
+import { initiales } from "../utils/initiales";
 
 function Navbar() {
   const user = useSelector((state) => state.auth.user);
@@ -49,8 +50,18 @@ function Navbar() {
 
           {user ? (
             <>
-              <span>Bonjour, <strong>{user.nom}</strong></span>
+                           <span
+                className="initiales petit"
+                role="img"
+                aria-label={`Connecté en tant que ${user.nom}`}
+                title={user.nom}
+              >
+                {initiales(user.nom)}
+              </span>
               <button type="button" className="btn btn-clair" onClick={seDeconnecter}>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M10 4H5v16h5M14 8l4 4-4 4M18 12H9" />
+                </svg>
                 Déconnexion
               </button>
             </>
