@@ -2,8 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { useSelector } from "react-redux";
 import api from "../api/api";
-
-const couleurs = { Tech: "#e8502a", Culture: "#b86e00", Sport: "#5a2a24" };
+import { imageEvenement } from "../utils/imageEvenement";
 
 function EvenementDetail() {
   const { id } = useParams();
@@ -91,9 +90,11 @@ function EvenementDetail() {
 
   return (
     <>
-      <section className="detail-entete" style={{ background: couleurs[evenement.categorie] }}>
+      <section className="detail-photo">
+        <img src={imageEvenement(evenement)} alt="" />
+        <div className="voile" />
         <div className="conteneur">
-          <Link to="/" style={{ color: "#fff" }}>← Tous les événements</Link>
+          <Link to="/" className="retour">← Tous les événements</Link>
           <h1>{evenement.titre}</h1>
           <p>{evenement.description}</p>
           <div className="infos">
